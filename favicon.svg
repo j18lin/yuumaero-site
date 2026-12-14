@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-130 -130 260 260">
+  <style>
+    g { fill: none; stroke: #111; stroke-width: 15; }
+    rect { fill: #111; }
+    @media (prefers-color-scheme: dark) { g { stroke: #fff; } rect { fill: #fff; } }
+  </style>
+  <g>
+    <line x1="0" y1="0" x2="-50" y2="-79"/>
+    <line x1="0" y1="0" x2="80" y2="-50"/>
+    <line x1="0" y1="0" x2="-79" y2="49"/>
+    <line x1="0" y1="0" x2="50" y2="79"/>
+    <circle cx="-53" cy="-84" r="31"/>
+    <circle cx="85" cy="-53" r="31"/>
+    <circle cx="-84" cy="52" r="31"/>
+    <circle cx="53" cy="84" r="31"/>
+  </g>
+  <rect x="-25" y="-25" width="50" height="50" rx="3" transform="rotate(13)"/>
+</svg>

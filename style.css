@@ -1,0 +1,136 @@
+:root {
+  --ink: #111;
+  --lockup: min(84vw, 580px);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: #b9cf86;
+  color: var(--ink);
+  font-family: "Helvetica Neue", Helvetica, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  touch-action: none;
+}
+
+/* The land below, drifting slowly past. */
+.ground {
+  position: fixed;
+  inset: -9%;
+  background: url(images/ground.webp) center / cover no-repeat;
+  animation: drift 90s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes drift {
+  from { transform: translate3d(-3.5%, 2.5%, 0); }
+  to   { transform: translate3d(3.5%, -2.5%, 0); }
+}
+
+.contact {
+  position: fixed;
+  left: 50%;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 2;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin: 0;
+  padding: 6px 2px;
+  white-space: nowrap;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: grid;
+  place-content: center;
+  pointer-events: none;
+  /* Thin haze under the logo so it stays readable over any field. */
+  background: radial-gradient(ellipse 62% 42% at 50% 50%, rgba(247, 244, 228, 0.5), rgba(247, 244, 228, 0) 70%);
+}
+
+/* Proportions below are the logo's own: 1226 x 336, drone centred at 127,168. */
+.lockup {
+  position: relative;
+  width: var(--lockup);
+  aspect-ratio: 1226 / 336;
+  margin: 0;
+}
+
+.wordmark {
+  position: absolute;
+  left: 25.12%;
+  top: 0;
+  width: 74.88%;
+  height: 100%;
+  margin: 0;
+}
+
+.wordmark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.drone {
+  --lift: 0.3;
+  position: absolute;
+  left: 10.36%;
+  top: 50%;
+  width: 21.2%;
+  margin: -10.6% 0 0 -10.6%;
+  overflow: visible;
+  filter: drop-shadow(
+    calc(var(--lift) * 0.045 * var(--lockup))
+    calc(var(--lift) * 0.065 * var(--lockup))
+    calc(1px + var(--lift) * 0.012 * var(--lockup))
+    rgba(28, 48, 32, 0.34)
+  );
+  will-change: transform;
+}
+
+.drone .frame {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 13;
+}
+
+.drone .body { fill: var(--ink); }
+
+.drone .blade {
+  stroke: var(--ink);
+  stroke-width: 6;
+  stroke-linecap: round;
+  opacity: 0.5;
+  animation: spin 0.32s linear infinite;
+}
+
+.drone .blade.ccw { animation-direction: reverse; }
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.line {
+  position: absolute;
+  left: 26.2%;
+  top: 104%;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(15px, calc(var(--lockup) * 0.036), 21px);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}

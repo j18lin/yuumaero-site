@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Yuumaero</title>
+  <meta name="description" content="Not a cat.">
+  <meta name="theme-color" content="#b9cf86">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="images/ground.webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ground" aria-hidden="true"></div>
+
+  <main>
+    <div class="lockup">
+      <h1 class="wordmark"><img src="images/wordmark.png" alt="Yuumaero" width="918" height="336"></h1>
+      <svg class="drone" viewBox="-130 -130 260 260" aria-hidden="true">
+        <g class="frame">
+          <line x1="0" y1="0" x2="-50" y2="-79"/>
+          <line x1="0" y1="0" x2="80" y2="-50"/>
+          <line x1="0" y1="0" x2="-79" y2="49"/>
+          <line x1="0" y1="0" x2="50" y2="79"/>
+          <circle cx="-53" cy="-84" r="31"/>
+          <circle cx="85" cy="-53" r="31"/>
+          <circle cx="-84" cy="52" r="31"/>
+          <circle cx="53" cy="84" r="31"/>
+        </g>
+        <rect class="body" x="-25" y="-25" width="50" height="50" rx="3" transform="rotate(13)"/>
+        <g transform="translate(-53 -84)"><line class="blade" x1="-21" y1="0" x2="21" y2="0"/></g>
+        <g transform="translate(85 -53)"><line class="blade ccw" x1="-21" y1="0" x2="21" y2="0"/></g>
+        <g transform="translate(-84 52)"><line class="blade ccw" x1="-21" y1="0" x2="21" y2="0"/></g>
+        <g transform="translate(53 84)"><line class="blade" x1="-21" y1="0" x2="21" y2="0"/></g>
+      </svg>
+      <p class="line">not a cat</p>
+    </div>
+  </main>
+
+  <p class="contact">team [at] yuumaero dot com</p>
+
+  <script src="script.js"></script>
+</body>
+</html>
